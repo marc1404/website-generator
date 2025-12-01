@@ -18,7 +18,7 @@ Multiple docforge configurations can be placed in this directory with a `.yaml` 
 
 ### Local dev using `docker compose up`
 
-If you want to run the web server reflecting local changes done to some cloned repositories you need to go trough the following steps:
+If you want to run the web server reflecting local changes done to some cloned repositories you need to go through the following steps:
 
 1. Adapt `compose.yaml` by adding a volume mount entry for each repository
    ```yaml
@@ -33,6 +33,13 @@ If you want to run the web server reflecting local changes done to some cloned r
      <repo_1_url>: /resourceMappings/<repo_1>
      <repo_2_url>: /resourceMappings/<repo_2>
      ...
+   ```
+
+3. Set environment variables for GitHub tokens
+   ```shell
+   export GITHUB_OAUTH_TOKEN=$(gh auth token --hostname=github.com)
+   export GITHUB_TOOLS_OAUTH_TOKEN=$(gh auth token --hostname=github.tools.sap)
+   export GITHUB_WDF_OAUTH_TOKEN=$(gh auth token --hostname=github.wdf.sap.corp)
    ```
 
 ## Dependency updates
